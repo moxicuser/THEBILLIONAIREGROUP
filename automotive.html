@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automotive — Parts &amp; Accessories | The Billionaire Group</title>
+  <meta name="description" content="Spare parts, accessories and workshop equipment in Kigali. Browse brakes, lighting, wheels, fluids, electrical and interior — with fitment support on every order.">
+  <meta name="theme-color" content="#060E1E">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=5">
+  <link rel="stylesheet" href="assets/css/base.css?v=5">
+  <link rel="stylesheet" href="assets/css/home.css?v=5">
+  <link rel="stylesheet" href="assets/css/pages.css?v=5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Automotive — The Billionaire Group">
+  <meta property="og:description" content="Parts, accessories and equipment for the cars people actually drive in Rwanda.">
+  <meta property="og:image" content="assets/img/auto-hero.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head" id="siteHead">
+    <div class="shell head-inner">
+      <a class="brand" href="index.html" aria-label="The Billionaire Group — home">
+        <img class="brand-mark brand-mark--navy" src="assets/img/brand/logo-mark.png" alt="" width="311" height="381">
+        <img class="brand-mark brand-mark--light" src="assets/img/brand/logo-mark-light.png" alt="" width="311" height="381">
+        <span class="brand-text">
+          <span class="brand-name">The Billionaire Group</span>
+          <span class="brand-sub">Automotive · Logistics</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="automotive.html">Automotive</a>
+        <a href="logistics.html">Logistics</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="head-actions">
+        <a class="head-phone" href="tel:+250785325360">+250 785 325 360</a>
+        <a class="btn btn--sm btn--accent" href="logistics.html#quote">Get a quote</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="index.html"><span>01</span>Home</a>
+      <a href="about.html"><span>02</span>About</a>
+      <a href="automotive.html"><span>03</span>Automotive</a>
+      <a href="logistics.html"><span>04</span>Logistics</a>
+      <a href="gallery.html"><span>05</span>Gallery</a>
+      <a href="contact.html"><span>06</span>Contact</a>
+    </nav>
+    <div class="mobile-foot">
+      <span class="mono">Kigali · Rwanda</span>
+      <a href="tel:+250785325360">+250 785 325 360</a>
+      <a href="mailto:moxicuser@gmail.com">moxicuser@gmail.com</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- Hero ------------------------------------------------------------- -->
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Automotive</span>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow" data-reveal>Division 01 — Automotive</p>
+            <h1 class="display mt-2" data-reveal style="--d:60ms">Parts that keep <em>Rwanda</em> moving.</h1>
+            <p class="lede" data-reveal style="--d:120ms">
+              Brakes, lighting, wheels, fluids, electrical and interior — chosen for the
+              roads and the climate here. Retail at the counter, wholesale for workshops
+              and fleets.
+            </p>
+            <div class="page-hero-meta" data-reveal style="--d:180ms">
+              <div class="meta"><b>In stock</b><span>Everyday essentials</span></div>
+              <div class="meta"><b>Sourced to order</b><span>Specific fitments</span></div>
+              <div class="meta"><b>Fitment support</b><span>Before you pay</span></div>
+            </div>
+          </div>
+          <div class="page-hero-media" data-reveal="scale" style="--d:100ms">
+            <img src="assets/img/auto-hero.jpg" alt="Interior of a well-stocked automotive parts store" width="1600" height="900" fetchpriority="high">
+            <span class="ph-tag">Kigali parts counter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalogue -------------------------------------------------------- -->
+    <div class="catalog-bar">
+      <div class="shell catalog-inner">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+          <label class="visually-hidden" for="catalogSearch">Search parts</label>
+          <input id="catalogSearch" type="search" placeholder="Search parts, categories…" autocomplete="off">
+        </div>
+        <div class="cat-chips" id="catChips" aria-label="Filter by category"></div>
+        <div class="catalog-sort">
+          <label class="visually-hidden" for="catalogSort">Sort parts</label>
+          <select id="catalogSort">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </div>
+        <div class="catalog-count" id="catalogCount">08 parts</div>
+      </div>
+    </div>
+
+    <section class="section section--tight">
+      <div class="shell">
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <!-- Rendered from assets/js/products.js -->
+        </div>
+        <p class="form-note mt-4">Prices are shown in Rwandan francs and may change with supply. Availability is confirmed by our team before payment.</p>
+      </div>
+    </section>
+
+    <!-- Sourcing --------------------------------------------------------- -->
+    <section class="section section--ink">
+      <div class="shell">
+        <div class="grid-2">
+          <div>
+            <p class="eyebrow eyebrow--light" data-reveal>Sourcing desk</p>
+            <h2 class="h2 mt-2" data-reveal style="--d:60ms">Not in the catalogue?<br><em>We’ll find it.</em></h2>
+            <p class="lede mt-3" data-reveal style="--d:120ms">
+              The shelf is not the limit. Send us the vehicle details and the part you
+              need — we will confirm fitment, price and lead time before you commit.
+            </p>
+          </div>
+          <div data-reveal style="--d:160ms">
+            <ul class="quote-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                <span><b>Vehicle-specific sourcing.</b> Share the make, model, year and engine code.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                <span><b>Workshop and fleet supply.</b> Recurring parts lists handled on account.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                <span><b>No surprises.</b> Price and lead time confirmed in writing first.</span>
+              </li>
+            </ul>
+            <div class="cluster mt-4">
+              <a class="btn btn--accent" href="https://wa.me/250785325360?text=Hello%20The%20Billionaire%20Group%2C%20I%20am%20looking%20for%20a%20specific%20part." target="_blank" rel="noopener">Ask for a part <span class="arw" aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost-light" href="contact.html">Send a list</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="shell">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img class="brand-mark" src="assets/img/brand/logo-mark-light.png" alt="" width="311" height="381">
+          <p>Automotive supply and container logistics, based in Kigali, Rwanda. Two divisions, one standard of service.</p>
+        </div>
+        <div>
+          <p class="foot-title">Divisions</p>
+          <div class="foot-list">
+            <a href="automotive.html">Automotive</a>
+            <a href="logistics.html">Logistics</a>
+            <a href="gallery.html">Gallery</a>
+          </div>
+        </div>
+        <div>
+          <p class="foot-title">Company</p>
+          <div class="foot-list">
+            <a href="about.html">About us</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy policy</a>
+            <a href="terms.html">Terms of service</a>
+          </div>
+        </div>
+        <div>
+          <p class="foot-title">Talk to us</p>
+          <div class="foot-contact">
+            <a href="tel:+250785325360"><span>Phone / WhatsApp</span>+250 785 325 360</a>
+            <a href="mailto:moxicuser@gmail.com"><span>Email</span>moxicuser@gmail.com</a>
+            <a href="contact.html"><span>Location</span>Kigali, Rwanda</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> The Billionaire Group. All rights reserved.</span>
+        <nav aria-label="Legal">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">BILLIONAIRE</div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/250785325360" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.84.86-3.14-.2-.32a8.19 8.19 0 01-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.81c0 4.55-3.69 8.35-8.24 8.35zm4.52-6.17c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.42 1.02 2.59c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="assets/js/products.js?v=5"></script>
+  <script src="assets/js/site.js?v=5"></script>
+</body>
+</html>

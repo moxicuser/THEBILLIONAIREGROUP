@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "./styles/base.css";
+@import "./styles/home.css";
+@import "./styles/pages.css";
+
+/* Design tokens also exposed as Tailwind utilities (bg-ink, text-accent, …). */
+@theme {
+  --color-ink: #060e1e;
+  --color-navy: #0a1a36;
+  --color-navy-soft: #102a52;
+  --color-bone: #f5f7fd;
+  --color-bone-deep: #e4eaf9;
+  --color-paper: #ffffff;
+  --color-body: #0a1326;
+  --color-muted: #58627a;
+  --color-faint: #667085;
+  --color-accent: #0056fc;
+  --color-accent-deep: #0042c7;
+  --color-accent-light: #6d9bff;
+  --color-line: rgb(6 14 30 / 0.12);
+  --color-line-strong: rgb(6 14 30 / 0.26);
+  --color-dark-line: rgb(255 255 255 / 0.16);
+
+  --font-display: var(--ff-d);
+  --font-body: var(--ff-b);
+  --font-serif: var(--ff-s);
+
+  --radius-brand: 3px;
+}
+
+/* next/font injects the families; point the legacy tokens at them so the
+   ported stylesheet keeps working unchanged. */
+:root {
+  --ff-d: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --ff-b: var(--font-manrope), "Segoe UI", system-ui, sans-serif;
+  --ff-s: var(--font-instrument), Georgia, "Times New Roman", serif;
+}
+
+/* The design relies on a fixed header height token; keep it in sync. */
+html {
+  --head: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
