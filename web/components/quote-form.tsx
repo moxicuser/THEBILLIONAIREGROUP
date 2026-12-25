@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { submitQuoteForm } from "@/app/(site)/forms/actions";
 import { whatsappHref } from "@/lib/whatsapp";
 
 const FIELDS: Array<[key: string, label: string]> = [
@@ -17,9 +18,12 @@ const FIELDS: Array<[key: string, label: string]> = [
 
 export function QuoteForm() {
   const [href, setHref] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.checkValidity()) {
@@ -28,12 +32,33 @@ export function QuoteForm() {
     }
 
     const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? "").trim();
     const lines = ["New transport quote request — The Billionaire Group"];
     for (const [key, label] of FIELDS) {
-      const value = String(data.get(key) ?? "").trim();
-      if (value) lines.push(`${label}: ${value}`);
+      if (value(key)) lines.push(`${label}: ${value(key)}`);
     }
 
+    setPending(true);
+    setError(null);
+    const result = await submitQuoteForm({
+      name: value("name"),
+      phone: value("phone"),
+      email: value("email"),
+      container: value("container"),
+      pickup: value("pickup"),
+      destination: value("destination"),
+      date: value("date"),
+      company: value("company"),
+      notes: value("notes"),
+    });
+    setPending(false);
+
+    if (!result.ok) {
+      setError(result.error ?? "Please check your details and try again.");
+      return;
+    }
+
+    setSaved(result.saved);
     setHref(whatsappHref(lines));
     form.reset();
     requestAnimationFrame(() => {
@@ -139,14 +164,17 @@ export function QuoteForm() {
         />
       </div>
       <div>
-        <button className="btn btn--accent btn--block" type="submit">
-          Prepare my request <span className="arw" aria-hidden="true">→</span>
+        <button className="btn btn--accent btn--block" type="submit" disabled={pending}>
+          {pending ? "Saving…" : "Prepare my request"} <span className="arw" aria-hidden="true">→</span>
         </button>
       </div>
       <p className="form-note">
-        Submitting prepares a WhatsApp message with your details. Send it there and we
-        will reply with a written quote.
+        Submitting records your details and prepares a WhatsApp message. Send it there
+        and we will reply with a written quote.
       </p>
+      {error ? (
+        <p className="form-status is-visible form-status--error" role="alert">{error}</p>
+      ) : null}
       <p
         ref={statusRef}
         className={`form-status${href ? " is-visible" : ""}`}
@@ -155,7 +183,7 @@ export function QuoteForm() {
       >
         {href ? (
           <>
-            <strong>Your quote request is ready.</strong> We have prepared it in
+            <strong>{saved ? "Your quote request is saved and ready." : "Your quote request is ready."}</strong> We have prepared it in
             WhatsApp — send it there and we will reply from the shop.{" "}
             <a
               className="link"

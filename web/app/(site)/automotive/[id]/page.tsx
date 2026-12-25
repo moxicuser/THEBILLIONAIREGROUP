@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToCartButton } from "@/components/add-to-cart-button";
 import { InquiryForm } from "@/components/inquiry-form";
 import { ProductCard } from "@/components/product-card";
 import { availabilityLabel, formatRwf } from "@/lib/catalogue";
@@ -150,13 +151,17 @@ export default async function ProductPage({
               </dl>
 
               <div className="detail-actions">
+                <AddToCartButton product={product} />
+              </div>
+
+              <div className="detail-actions detail-actions--secondary">
                 <a
-                  className="btn btn--accent"
+                  className="btn btn--ghost"
                   href={waLink}
                   target="_blank"
                   rel="noopener"
                 >
-                  Ask about this part <span className="arw" aria-hidden="true">→</span>
+                  Ask on WhatsApp <span className="arw" aria-hidden="true">→</span>
                 </a>
                 <a className="btn btn--ghost" href={`tel:${site.phone}`}>
                   Call the shop

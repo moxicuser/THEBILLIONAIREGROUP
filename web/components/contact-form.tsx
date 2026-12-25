@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { submitContactForm } from "@/app/(site)/forms/actions";
 import { whatsappHref } from "@/lib/whatsapp";
 
 const FIELDS: Array<[key: string, label: string]> = [
@@ -14,9 +15,12 @@ const FIELDS: Array<[key: string, label: string]> = [
 
 export function ContactForm() {
   const [href, setHref] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.checkValidity()) {
@@ -25,12 +29,29 @@ export function ContactForm() {
     }
 
     const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? "").trim();
     const lines = ["New website message — The Billionaire Group"];
     for (const [key, label] of FIELDS) {
-      const value = String(data.get(key) ?? "").trim();
-      if (value) lines.push(`${label}: ${value}`);
+      if (value(key)) lines.push(`${label}: ${value(key)}`);
     }
 
+    setPending(true);
+    setError(null);
+    const result = await submitContactForm({
+      name: value("name"),
+      phone: value("phone"),
+      email: value("email"),
+      topic: value("topic"),
+      message: value("message"),
+    });
+    setPending(false);
+
+    if (!result.ok) {
+      setError(result.error ?? "Please check your details and try again.");
+      return;
+    }
+
+    setSaved(result.saved);
     setHref(whatsappHref(lines));
     form.reset();
     requestAnimationFrame(() => {
@@ -99,14 +120,17 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <button className="btn btn--accent btn--block" type="submit">
-          Prepare message <span className="arw" aria-hidden="true">→</span>
+        <button className="btn btn--accent btn--block" type="submit" disabled={pending}>
+          {pending ? "Saving…" : "Prepare message"} <span className="arw" aria-hidden="true">→</span>
         </button>
       </div>
       <p className="form-note">
         By sending this you agree to be contacted about your inquiry. We do not share
         your details.
       </p>
+      {error ? (
+        <p className="form-status is-visible form-status--error" role="alert">{error}</p>
+      ) : null}
       <p
         ref={statusRef}
         className={`form-status${href ? " is-visible" : ""}`}
@@ -115,7 +139,7 @@ export function ContactForm() {
       >
         {href ? (
           <>
-            <strong>Your message is ready.</strong> We have prepared it in WhatsApp —
+            <strong>{saved ? "Your message is saved and ready." : "Your message is ready."}</strong> We have prepared it in WhatsApp —
             send it there and we will reply from the shop.{" "}
             <a
               className="link"

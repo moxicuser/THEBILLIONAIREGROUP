@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { GalleryGrid } from "@/components/gallery-grid";
+import { getGalleryShots } from "@/lib/data/gallery";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,7 +16,9 @@ function delay(ms: number): CSSProperties {
   return { "--d": `${ms}ms` } as CSSProperties;
 }
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const shots = await getGalleryShots();
+
   return (
     <main id="main">
       <section className="page-hero">
@@ -48,12 +51,6 @@ export default function GalleryPage() {
                 “The details are the service: the part that fits, the container that
                 arrives, the call that gets answered.”
               </p>
-              <div className="cluster mt-3">
-                <span className="tag">
-                  <i className="dot"></i>{" "}
-                  <span id="galleryCount">12 images</span>
-                </span>
-              </div>
             </div>
           </div>
         </div>
@@ -61,7 +58,7 @@ export default function GalleryPage() {
 
       <section className="section section--tight">
         <div className="shell">
-          <GalleryGrid />
+          <GalleryGrid shots={shots} />
         </div>
       </section>
 

@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useCart } from "@/components/cart-provider";
 import { site } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { count, ready } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -16,6 +18,7 @@ export function SiteHeader() {
   const activePath = pathname.startsWith("/automotive")
     ? "/automotive"
     : pathname;
+  const cartLabel = ready && count > 0 ? `Cart (${count})` : "Cart";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -104,6 +107,10 @@ export function SiteHeader() {
             <a className="head-phone" href={`tel:${site.phone}`}>
               {site.phoneDisplay}
             </a>
+            <Link className="cart-link" href="/cart" aria-label={cartLabel}>
+              <span className="cart-link-label">Cart</span>
+              {ready && count > 0 ? <span className="cart-count">{count}</span> : null}
+            </Link>
             <Link className="btn btn--sm btn--accent" href="/logistics#quote">
               Get a quote
             </Link>
@@ -145,6 +152,9 @@ export function SiteHeader() {
         </nav>
         <div className="mobile-foot">
           <span className="mono">Kigali · Rwanda</span>
+          <Link className="mobile-cart-link" href="/cart" onClick={() => setOpen(false)}>
+            Cart{ready && count > 0 ? ` (${count})` : ""}
+          </Link>
           <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>

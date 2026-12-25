@@ -726,6 +726,53 @@ button {
   opacity: 1;
 }
 
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.45rem 0;
+  white-space: nowrap;
+}
+
+.cart-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s var(--ease);
+}
+
+.cart-link:hover::after {
+  width: 100%;
+}
+
+.cart-count {
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.28rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mobile-cart-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(245, 247, 253, 0.9);
+}
+
 .head-actions .btn {
   display: none;
 }

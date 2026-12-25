@@ -1,145 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { GalleryCategory, GalleryShot } from "@/lib/data/gallery";
 
-type Shot = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  cat: "Automotive" | "Logistics";
-  caption: string;
-  title: string;
-  label: string;
-};
-
-const shots: Shot[] = [
-  {
-    src: "/img/hero-port.jpg",
-    alt: "Stacked shipping containers at a container terminal",
-    width: 1200,
-    height: 1500,
-    cat: "Logistics",
-    caption: "Container terminal — port collection",
-    title: "Container terminal",
-    label: "Port collection",
-  },
-  {
-    src: "/img/headlights.jpg",
-    alt: "Rows of car headlights on display",
-    width: 900,
-    height: 700,
-    cat: "Automotive",
-    caption: "Lighting range — parts counter",
-    title: "Lighting range",
-    label: "Parts counter",
-  },
-  {
-    src: "/img/truck.jpg",
-    alt: "Container truck travelling on an open highway",
-    width: 1600,
-    height: 1000,
-    cat: "Logistics",
-    caption: "Corridor haulage — on the road",
-    title: "Corridor haulage",
-    label: "On the road",
-  },
-  {
-    src: "/img/brakes.jpg",
-    alt: "Brake disc and caliper close-up",
-    width: 900,
-    height: 700,
-    cat: "Automotive",
-    caption: "Brake components — workshop supply",
-    title: "Brake components",
-    label: "Workshop supply",
-  },
-  {
-    src: "/img/forklift.jpg",
-    alt: "Forklift loading cargo in a warehouse",
-    width: 900,
-    height: 1200,
-    cat: "Logistics",
-    caption: "Container loading — handling",
-    title: "Container loading",
-    label: "Handling",
-  },
-  {
-    src: "/img/wheel.jpg",
-    alt: "Close-up of an alloy wheel on a car",
-    width: 900,
-    height: 700,
-    cat: "Automotive",
-    caption: "Alloy wheel — wheel and tyre bay",
-    title: "Alloy wheel",
-    label: "Wheel & tyre bay",
-  },
-  {
-    src: "/img/warehouse.jpg",
-    alt: "Modern warehouse with tall pallet racking",
-    width: 1200,
-    height: 900,
-    cat: "Logistics",
-    caption: "Pallet racking — storage",
-    title: "Pallet racking",
-    label: "Storage",
-  },
-  {
-    src: "/img/engine.jpg",
-    alt: "Detailed engine bay of a performance car",
-    width: 900,
-    height: 700,
-    cat: "Automotive",
-    caption: "Engine bay — performance parts",
-    title: "Engine bay",
-    label: "Performance parts",
-  },
-  {
-    src: "/img/ship-sunset.jpg",
-    alt: "Container ship at port at sunset",
-    width: 1200,
-    height: 900,
-    cat: "Logistics",
-    caption: "Port at dusk — import cycle",
-    title: "Port at dusk",
-    label: "Import cycle",
-  },
-  {
-    src: "/img/interior.jpg",
-    alt: "Car interior dashboard and controls",
-    width: 900,
-    height: 700,
-    cat: "Automotive",
-    caption: "Cabin accessories — interior",
-    title: "Cabin accessories",
-    label: "Interior",
-  },
-  {
-    src: "/img/truck-bridge.jpg",
-    alt: "Truck crossing a highway bridge at dusk",
-    width: 1200,
-    height: 900,
-    cat: "Logistics",
-    caption: "Highway transit — long haul",
-    title: "Highway transit",
-    label: "Long haul",
-  },
-  {
-    src: "/img/oil.jpg",
-    alt: "Bottles of engine oil on a shelf",
-    width: 900,
-    height: 700,
-    cat: "Automotive",
-    caption: "Engine oils — fluids and care",
-    title: "Engine oils",
-    label: "Fluids & care",
-  },
-];
-
-const tabs = ["All", "Automotive", "Logistics"] as const;
+const tabs: Array<"All" | GalleryCategory> = ["All", "Automotive", "Logistics"];
 type Tab = (typeof tabs)[number];
 
-export function GalleryGrid() {
+type Props = {
+  shots: GalleryShot[];
+};
+
+export function GalleryGrid({ shots }: Props) {
   const [tab, setTab] = useState<Tab>("All");
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -148,33 +19,31 @@ export function GalleryGrid() {
 
   const visible = useMemo(
     () => (tab === "All" ? shots : shots.filter((shot) => shot.cat === tab)),
-    [tab],
+    [shots, tab],
   );
 
-  // The count sits in the page hero, outside this component.
-  useEffect(() => {
-    const counter = document.getElementById("galleryCount");
-    if (counter) {
-      counter.textContent = `${visible.length} ${
-        visible.length === 1 ? "image" : "images"
-      }`;
-    }
-  }, [visible.length]);
-
   const current = visible[index];
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = previous;
+    };
+  }, [open]);
 
   function show(i: number) {
     if (!visible.length) return;
     setIndex((i + visible.length) % visible.length);
   }
 
-  function openAt(shot: Shot, trigger: HTMLElement) {
+  function openAt(shot: GalleryShot, trigger: HTMLElement) {
     triggerRef.current = trigger;
     const start = visible.indexOf(shot);
     setIndex(start < 0 ? 0 : start);
     setOpen(true);
     dialogRef.current?.showModal();
-    document.documentElement.style.overflow = "hidden";
   }
 
   function close() {
@@ -183,13 +52,19 @@ export function GalleryGrid() {
 
   function handleClose() {
     setOpen(false);
-    document.documentElement.style.overflow = "";
     triggerRef.current?.focus({ preventScroll: true });
     triggerRef.current = null;
   }
 
   return (
     <>
+      <div className="cluster mt-3">
+        <span className="tag">
+          <i className="dot"></i>{" "}
+          <span>{visible.length} {visible.length === 1 ? "image" : "images"}</span>
+        </span>
+      </div>
+
       <div className="gallery-tabs" role="group" aria-label="Filter gallery">
         {tabs.map((name) => (
           <button
@@ -208,41 +83,37 @@ export function GalleryGrid() {
       </div>
 
       <div className="gallery-grid" id="galleryGrid">
-        {shots.map((shot) => {
-          const shown = tab === "All" || shot.cat === tab;
-          return (
-            <a
-              key={shot.src}
-              className="gallery-item"
-              href={shot.src}
-              data-cat={shot.cat}
-              data-caption={shot.caption}
-              hidden={!shown}
-              onClick={(event) => {
-                event.preventDefault();
-                openAt(shot, event.currentTarget);
-              }}
-            >
-              <img
-                src={shot.src}
-                alt={shot.alt}
-                width={shot.width}
-                height={shot.height}
-                loading="lazy"
-              />
-              <span className="gallery-cap">
-                <span>
-                  {shot.title}
-                  <br />
-                  {shot.label}
-                </span>
-                <span className="gi-plus" aria-hidden="true">
-                  +
-                </span>
+        {visible.map((shot) => (
+          <a
+            key={shot.id}
+            className="gallery-item"
+            href={shot.src}
+            data-cat={shot.cat}
+            data-caption={shot.caption}
+            onClick={(event) => {
+              event.preventDefault();
+              openAt(shot, event.currentTarget);
+            }}
+          >
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              loading="lazy"
+            />
+            <span className="gallery-cap">
+              <span>
+                {shot.title}
+                <br />
+                {shot.label}
               </span>
-            </a>
-          );
-        })}
+              <span className="gi-plus" aria-hidden="true">
+                +
+              </span>
+            </span>
+          </a>
+        ))}
       </div>
 
       <dialog
@@ -272,7 +143,7 @@ export function GalleryGrid() {
             aria-label="Close viewer"
             onClick={close}
           >
-            ✕
+            ×
           </button>
         </div>
         <div className="lightbox-stage">

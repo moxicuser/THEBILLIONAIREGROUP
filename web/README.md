@@ -29,6 +29,8 @@ npx supabase db push
 - `0001_init.sql` — enums, tables, constraints, indexes and row-level security.
 - `0002_seed.sql` — demo catalogue, gallery, delivery zones and settings.
   Safe to re-run; replace with real data before launch.
+- `0003_storage.sql` — storage buckets and policies for catalogue/gallery media.
+- `0004_admin.sql` — staff INSERT policy for the append-only `audit_log`.
 
 Money is always integer RWF. Never introduce floats for prices or totals.
 
@@ -43,18 +45,57 @@ update profiles set role = 'admin' where id = (
 );
 ```
 
-Admin and staff accounts should have TOTP two-factor enabled before launch.
+Admin and staff accounts should have TOTP two-factor enabled. Open
+`/admin/security` after signing in and pair an authenticator app; from then on
+every new session must clear the `/admin/mfa` code challenge before the console
+or any admin action is allowed (AAL2 enforcement).
 
+## Admin console
+
+`/admin` is the staff area. It is intentionally excluded from the public chrome
+(no site header/footer, no cart, `noindex`) and uses a separate stylesheet
+(`app/styles/admin.css`).
+
+- `/admin/login` — email + password (Supabase Auth).
+- `/admin/mfa` — TOTP challenge for accounts with a verified factor.
+- `/admin` — counts for pending orders, inquiries and transport requests.
+- `/admin/orders` — filter/search, order detail, status + internal note updates.
+- `/admin/inquiries` — reply via WhatsApp, status and internal notes.
+- `/admin/transport` — lane requests, quote (RWF), status tracking and notes.
+- `/admin/products` — create/edit catalogue items, publish toggle, image upload.
+- `/admin/gallery` — upload/edit/reorder/publish/delete gallery frames.
+- `/admin/settings` — delivery zones (fees/ETA/active) and business contact details.
+- `/admin/audit` — append-only trail of every staff change with before/after.
+- `/admin/security` — enroll/remove an authenticator app and inspect AAL.
+
+Access control is layered:
+
+1. `proxy.ts` refreshes the Supabase session, redirects signed-out users to
+   `/admin/login`, and sends sessions that still owe a TOTP code to `/admin/mfa`.
+2. The panel layout verifies the profile row, requires an active `admin` or
+   `staff` role, and re-checks the AAL2 level.
+3. Every Server Action re-checks the session and AAL2 via `lib/admin/auth.ts` and
+   writes an `audit_log` row plus an `order_events` row for status changes.
+
+If the Supabase env is missing, `/admin` renders a setup screen instead of
+crashing, so the public site can run on demo data.
 
 ## Structure
 
 ```
 app/                 routes, layout, global styles
+  (site)/            public route group (header, footer, cart, WhatsApp float)
+  admin/             staff console (own layout, no public chrome)
   styles/base.css    ported design system (tokens, header, footer, forms)
-  styles/home.css    ported home page sections
-components/          header, footer, product card, scroll effects
+  styles/admin.css   internal console styles
+components/          header, footer, product card, scroll effects, admin shell
 lib/site.ts          company constants and navigation
 lib/catalogue.ts     typed demo catalogue (mirrors the products table)
+lib/admin/           auth context, formatting and media URL helpers
+lib/data/            public Supabase readers with demo fallback
+lib/payments/        provider adapter boundary (manual enabled)
+lib/supabase/        public, cookie-bound server and service-role clients
+proxy.ts             session refresh + /admin gate
 supabase/migrations  forward-only SQL
 public/              images, brand assets and self-hosted fonts
 ```
@@ -70,14 +111,20 @@ public/              images, brand assets and self-hosted fonts
 
 ## Next milestones
 
-The public site (M1) is ported: every marketing page, the product detail route and
-the three WhatsApp handoff forms (quote, contact, product inquiry) render from the
-same CSS as the approved design. Forms prepare the message and show a "Send on
-WhatsApp" link; nothing is posted to a server yet.
+M1 ported the approved marketing design, product detail route and three WhatsApp
+handoff forms (quote, contact, product inquiry).
 
-M2 adds the cart, delivery zones, server-computed totals and checkout with the
-`manual` payment method. M3 adds the admin dashboard. Payment providers come last,
-behind the adapter documented in `TECH_SPEC.md`.
+M2 added the cart, delivery zones, server-computed totals and checkout with the
+`manual` payment method.
+
+M3 added the full admin console: overview, orders, inquiries, transport, products,
+gallery, settings, audit viewer and security/TOTP. Public data layers read from
+Supabase with a demo fallback, and the three public forms save to the database
+when it is configured while still preparing the WhatsApp message.
+
+Payment providers come last, behind `lib/payments/adapter.ts` (only `manual` is
+enabled; eKash, MTN MoMo, Airtel Money, Visa/Mastercard, PayPal and Google Pay are
+registered as disabled until merchant accounts and webhook verification exist).
 
 ## Rendering notes
 

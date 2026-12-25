@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { submitProductInquiry } from "@/app/(site)/forms/actions";
 import { site } from "@/lib/site";
 import { whatsappHref } from "@/lib/whatsapp";
 
@@ -11,9 +12,12 @@ type Props = {
 
 export function InquiryForm({ product }: Props) {
   const [href, setHref] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.checkValidity()) {
@@ -22,10 +26,11 @@ export function InquiryForm({ product }: Props) {
     }
 
     const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const phone = String(data.get("phone") ?? "").trim();
-    const vehicle = String(data.get("vehicle") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    const value = (key: string) => String(data.get(key) ?? "").trim();
+    const name = value("name");
+    const phone = value("phone");
+    const vehicle = value("vehicle");
+    const message = value("message");
 
     const lines = [
       `New part inquiry — ${site.name}`,
@@ -36,6 +41,17 @@ export function InquiryForm({ product }: Props) {
     if (vehicle) lines.push(`Vehicle: ${vehicle}`);
     if (message) lines.push(`Message: ${message}`);
 
+    setPending(true);
+    setError(null);
+    const result = await submitProductInquiry({ product, name, phone, vehicle, message });
+    setPending(false);
+
+    if (!result.ok) {
+      setError(result.error ?? "Please check your details and try again.");
+      return;
+    }
+
+    setSaved(result.saved);
     setHref(whatsappHref(lines));
     form.reset();
     requestAnimationFrame(() => {
@@ -88,10 +104,13 @@ export function InquiryForm({ product }: Props) {
         />
       </div>
       <div>
-        <button className="btn btn--accent" type="submit">
-          Send inquiry <span className="arw" aria-hidden="true">→</span>
+        <button className="btn btn--accent" type="submit" disabled={pending}>
+          {pending ? "Saving…" : "Send inquiry"} <span className="arw" aria-hidden="true">→</span>
         </button>
       </div>
+      {error ? (
+        <p className="form-status is-visible form-status--error" role="alert">{error}</p>
+      ) : null}
       <p
         ref={statusRef}
         className={`form-status${href ? " is-visible" : ""}`}
@@ -100,7 +119,7 @@ export function InquiryForm({ product }: Props) {
       >
         {href ? (
           <>
-            <strong>Your message is ready.</strong> We have prepared it in WhatsApp —
+            <strong>{saved ? "Your inquiry is saved and ready." : "Your message is ready."}</strong> We have prepared it in WhatsApp —
             send it there and we will reply from the shop.{" "}
             <a
               className="link"

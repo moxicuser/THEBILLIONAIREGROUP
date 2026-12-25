@@ -5,6 +5,7 @@ import {
   type Availability,
   type Product,
 } from "@/lib/catalogue";
+import { mediaUrl } from "@/lib/admin/storage";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export type { Availability, Product };
@@ -55,7 +56,8 @@ function mapSpecs(specs: ProductRow["specs"]): Array<[string, string]> {
 function firstImage(row: ProductRow): string {
   const images = row.product_images ?? [];
   const sorted = [...images].sort((a, b) => a.sort_order - b.sort_order);
-  return sorted[0]?.path ?? "/img/auto-store.jpg";
+  const path = sorted[0]?.path;
+  return mediaUrl(path) ?? "/img/auto-store.jpg";
 }
 
 function categoryName(row: ProductRow): string {
