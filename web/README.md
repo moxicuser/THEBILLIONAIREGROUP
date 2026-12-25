@@ -26,6 +26,14 @@ npx supabase link --project-ref <project-ref>
 npx supabase db push
 ```
 
+Or, if you have the direct PostgreSQL connection string (Supabase → Project
+Settings → Database → Connection string), apply them in one step with `psql`:
+
+```powershell
+$env:SUPABASE_DB_URL = "postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:6543/postgres"
+.\scripts\apply-migrations.ps1
+```
+
 - `0001_init.sql` — enums, tables, constraints, indexes and row-level security.
 - `0002_seed.sql` — demo catalogue, gallery, delivery zones and settings.
   Safe to re-run; replace with real data before launch.

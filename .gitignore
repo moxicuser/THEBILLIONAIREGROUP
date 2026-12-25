@@ -38,3 +38,4 @@ Thumbs.db
 
 # Local temp/scratch
 *.local
+web/supabase/.temp/
