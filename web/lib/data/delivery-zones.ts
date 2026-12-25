@@ -1,3 +1,5 @@
+"use cache";
+
 import { createPublicClient } from "@/lib/supabase/public";
 
 export type DeliveryZone = {

@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
@@ -11,6 +12,12 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
  * `public.ts` is separate and does not read cookies.
  */
 export async function createServerSupabase() {
+  // Supabase's auth session loader reads Date.now() internally. With Cache
+  // Components, calling io() first excludes this (and the admin auth tree)
+  // from prerendering and runtime prefetching, where cookies() alone is not
+  // enough to guard a synchronous time read.
+  await io();
+
   // Read cookies first so admin routes are always request-time, even when
   // Supabase env vars are absent (build-time setup screens must not be cached).
   const cookieStore = await cookies();

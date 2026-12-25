@@ -1,3 +1,5 @@
+"use cache";
+
 import { mediaUrl } from "@/lib/admin/storage";
 import { createPublicClient } from "@/lib/supabase/public";
 

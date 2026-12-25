@@ -46,6 +46,21 @@ begin
 end;
 $$;
 
+-- Identity (created before the role helpers below, which query profiles).
+create table profiles (
+  id         uuid primary key references auth.users (id) on delete cascade,
+  full_name  text,
+  phone      text,
+  role       role_t not null default 'customer',
+  is_active  boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create trigger profiles_updated_at
+  before update on profiles
+  for each row execute function set_updated_at();
+
 -- Role check used by row-level security. SECURITY DEFINER so policies do not
 -- recurse through profiles' own RLS.
 create or replace function is_staff()
@@ -93,20 +108,6 @@ $$;
 -- ---------------------------------------------------------------------------
 -- Identity
 -- ---------------------------------------------------------------------------
-
-create table profiles (
-  id         uuid primary key references auth.users (id) on delete cascade,
-  full_name  text,
-  phone      text,
-  role       role_t not null default 'customer',
-  is_active  boolean not null default true,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-create trigger profiles_updated_at
-  before update on profiles
-  for each row execute function set_updated_at();
 
 -- Every auth user gets a profile. Role stays 'customer' until an admin changes it.
 create or replace function handle_new_user()
