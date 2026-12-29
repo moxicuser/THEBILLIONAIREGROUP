@@ -35,10 +35,6 @@ export function SiteHeader() {
   }, [open]);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
@@ -66,7 +62,12 @@ export function SiteHeader() {
     <>
       <header className={classes} id="siteHead">
         <div className="shell head-inner">
-          <Link className="brand" href="/" aria-label="The Billionaire Group — home">
+          <Link
+            className="brand"
+            href="/"
+            aria-label="The Billionaire Group — home"
+            onClick={() => setOpen(false)}
+          >
             <img
               className="brand-mark brand-mark--navy"
               src="/brand/logo-mark.png"
@@ -96,6 +97,7 @@ export function SiteHeader() {
                   href={item.href}
                   className={active ? "is-active" : undefined}
                   aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
                 >
                   {item.label}
                 </Link>
@@ -107,11 +109,20 @@ export function SiteHeader() {
             <a className="head-phone" href={`tel:${site.phone}`}>
               {site.phoneDisplay}
             </a>
-            <Link className="cart-link" href="/cart" aria-label={cartLabel}>
+            <Link
+              className="cart-link"
+              href="/cart"
+              aria-label={cartLabel}
+              onClick={() => setOpen(false)}
+            >
               <span className="cart-link-label">Cart</span>
               {ready && count > 0 ? <span className="cart-count">{count}</span> : null}
             </Link>
-            <Link className="btn btn--sm btn--accent" href="/logistics#quote">
+            <Link
+              className="btn btn--sm btn--accent"
+              href="/logistics#quote"
+              onClick={() => setOpen(false)}
+            >
               Get a quote
             </Link>
             <button

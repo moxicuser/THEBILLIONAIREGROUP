@@ -3,9 +3,8 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -32,12 +31,14 @@ type CartContextValue = {
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
+const CART_CHANGE_EVENT = "tbg:cart-change";
 
-function readStoredCart(): Cart {
-  if (typeof window === "undefined") return EMPTY_CART;
+let cachedRaw: string | null | undefined;
+let cachedCart: Cart = EMPTY_CART;
+
+function parseCart(raw: string | null): Cart {
+  if (!raw) return EMPTY_CART;
   try {
-    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (!raw) return EMPTY_CART;
     const parsed = JSON.parse(raw) as Cart;
     if (!parsed || !Array.isArray(parsed.items)) return EMPTY_CART;
     return {
@@ -64,19 +65,50 @@ function readStoredCart(): Cart {
   }
 }
 
-export function CartProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<Cart>(EMPTY_CART);
-  const [ready, setReady] = useState(false);
+function getCartSnapshot(): Cart {
+  if (typeof window === "undefined") return EMPTY_CART;
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(CART_STORAGE_KEY);
+  } catch {
+    raw = null;
+  }
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    cachedCart = parseCart(raw);
+  }
+  return cachedCart;
+}
 
-  useEffect(() => {
-    setCart(readStoredCart());
-    setReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!ready) return;
+function writeCart(cart: Cart) {
+  try {
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-  }, [cart, ready]);
+  } catch {
+    // Storage may be disabled (private browsing / quota); keep in-memory state.
+  }
+  // Force getCartSnapshot to re-read storage on the next render.
+  cachedRaw = undefined;
+  window.dispatchEvent(new Event(CART_CHANGE_EVENT));
+}
+
+function subscribeCart(onStoreChange: () => void): () => void {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(CART_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(CART_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function subscribeReady(): () => void {
+  return () => {};
+}
+
+export function CartProvider({ children }: { children: ReactNode }) {
+  // External-store snapshots hydrate without an effect-driven setState and
+  // avoid hydration mismatches between the server (empty cart) and browser.
+  const cart = useSyncExternalStore(subscribeCart, getCartSnapshot, () => EMPTY_CART);
+  const ready = useSyncExternalStore(subscribeReady, () => true, () => false);
 
   const value = useMemo<CartContextValue>(
     () => ({
@@ -84,12 +116,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       ready,
       count: cartCount(cart),
       subtotalRwf: cartSubtotalRwf(cart),
-      addItem: (item, qty = 1) => setCart((current) => addItemToCart(current, item, qty)),
+      addItem: (item, qty = 1) =>
+        writeCart(addItemToCart(getCartSnapshot(), item, qty)),
       updateQty: (productId, quantity) =>
-        setCart((current) => updateCartQty(current, productId, quantity)),
+        writeCart(updateCartQty(getCartSnapshot(), productId, quantity)),
       removeItem: (productId) =>
-        setCart((current) => removeItemFromCart(current, productId)),
-      clear: () => setCart(EMPTY_CART),
+        writeCart(removeItemFromCart(getCartSnapshot(), productId)),
+      clear: () => writeCart(EMPTY_CART),
     }),
     [cart, ready],
   );

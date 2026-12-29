@@ -39,6 +39,7 @@ $env:SUPABASE_DB_URL = "postgresql://postgres.<ref>:<password>@aws-0-<region>.po
   Safe to re-run; replace with real data before launch.
 - `0003_storage.sql` — storage buckets and policies for catalogue/gallery media.
 - `0004_admin.sql` — staff INSERT policy for the append-only `audit_log`.
+- `0005_grants.sql` — explicit table/sequence grants for the authenticated staff role.
 
 Money is always integer RWF. Never introduce floats for prices or totals.
 
@@ -87,6 +88,22 @@ Access control is layered:
 
 If the Supabase env is missing, `/admin` renders a setup screen instead of
 crashing, so the public site can run on demo data.
+
+## Browser E2E smoke test
+
+`scripts/e2e.mjs` drives real Chrome (via `playwright-core`) through checkout,
+contact and quote forms, admin sign-in, product create/edit with image upload,
+gallery upload and public cache revalidation, then deletes every record and
+storage object it created.
+
+```powershell
+$env:E2E_ADMIN_PASSWORD = "<admin password>"
+npm run e2e                                        # live Vercel deployment
+E2E_BASE_URL=http://127.0.0.1:3000 npm run e2e     # local dev server
+```
+
+Requires Chrome at `C:\Program Files\Google\Chrome\Application\chrome.exe`
+(override with `CHROME_PATH`) and Supabase keys in `.env.local`.
 
 ## Structure
 

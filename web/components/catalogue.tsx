@@ -1,8 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { ProductCard } from "@/components/product-card";
 import type { Product } from "@/lib/catalogue";
+
+function getUrlCategory(): string {
+  return new URLSearchParams(window.location.search).get("category") ?? "";
+}
+
+function getEmptyUrlCategory(): string {
+  return "";
+}
+
+function subscribeHistory(onStoreChange: () => void): () => void {
+  window.addEventListener("popstate", onStoreChange);
+  return () => window.removeEventListener("popstate", onStoreChange);
+}
 
 type Sort = "featured" | "price-asc" | "price-desc" | "name";
 
@@ -14,14 +27,19 @@ export function Catalogue({
   categories: string[];
 }) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [sort, setSort] = useState<Sort>("featured");
 
-  // Category deep links such as /automotive?category=Braking
-  useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get("category");
-    if (param && categories.includes(param)) setCategory(param);
-  }, [categories]);
+  // Category deep links such as /automotive?category=Braking, read from the
+  // browser URL store so hydration stays consistent without an effect.
+  const urlCategory = useSyncExternalStore(
+    subscribeHistory,
+    getUrlCategory,
+    getEmptyUrlCategory,
+  );
+  const deepLinkCategory =
+    urlCategory && categories.includes(urlCategory) ? urlCategory : "All";
+  const category = selectedCategory ?? deepLinkCategory;
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -45,7 +63,7 @@ export function Catalogue({
 
   function clearFilters() {
     setQuery("");
-    setCategory("All");
+    setSelectedCategory("All");
     setSort("featured");
   }
 
@@ -84,7 +102,7 @@ export function Catalogue({
                 type="button"
                 className={`chip${cat === category ? " is-active" : ""}`}
                 aria-pressed={cat === category}
-                onClick={() => setCategory(cat)}
+                onClick={() => setSelectedCategory(cat)}
               >
                 {cat}
               </button>
