@@ -89,6 +89,14 @@ Access control is layered:
 If the Supabase env is missing, `/admin` renders a setup screen instead of
 crashing, so the public site can run on demo data.
 
+## Tests and monitoring
+
+- `npm test` — fast unit tests for cart math and the payment provider registry.
+- `npm run e2e` — full browser E2E (see below).
+- `GET /api/health` — returns `{ "status": "ok", "db": "ok" }` (HTTP 200) when the
+  app and Supabase REST are reachable, or HTTP 503 when the database check fails.
+  Point an external uptime monitor at it; `/api/` is disallowed in `robots.txt`.
+
 ## Browser E2E smoke test
 
 `scripts/e2e.mjs` drives real Chrome (via `playwright-core`) through checkout,

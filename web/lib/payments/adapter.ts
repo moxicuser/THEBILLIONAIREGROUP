@@ -59,9 +59,12 @@ export interface PaymentProviderAdapter {
 }
 
 export class PaymentProviderNotEnabledError extends Error {
-  constructor(public readonly provider: PaymentProviderId) {
+  readonly provider: PaymentProviderId;
+
+  constructor(provider: PaymentProviderId) {
     super(`Payment provider "${provider}" is not enabled yet.`);
     this.name = "PaymentProviderNotEnabledError";
+    this.provider = provider;
   }
 }
 
