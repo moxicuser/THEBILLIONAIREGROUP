@@ -32,8 +32,10 @@ For each product, send:
 - One clear photo per product (landscape, plain background if possible)
 - Optional: "featured" flag and badge ("Best seller", "New")
 
-Target for launch: 20–30 products. The current 8 demo products live in
-`assets/js/products.js` and can be replaced without touching the page code.
+Target for launch: 20–30 products. The current 8 demo products live in the
+Supabase `products` table (seeded by `web/supabase/migrations/0002_seed.sql`,
+with `web/lib/catalogue.ts` as the offline demo fallback). They can be edited in
+`/admin/products` or replaced in the database without touching the page code.
 
 ## 3. Logistics
 

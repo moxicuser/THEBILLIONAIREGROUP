@@ -38,7 +38,7 @@ export default function TermsPage() {
           <h1 className="h1 mt-2">Terms of service</h1>
           <div className="prose-meta mt-3">
             <span>Effective: December 2026</span>
-            <span>Applies to: thebillionairegroup.com</span>
+            <span>Applies to: {site.host}</span>
           </div>
         </div>
       </section>

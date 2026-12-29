@@ -1,10 +1,13 @@
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const site = {
   name: "The Billionaire Group",
   shortName: "TBG",
   tagline: "Automotive · Logistics",
   description:
     "Premium automotive parts and accessories plus container transport, port collection and cargo haulage from Kigali, Rwanda.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl,
+  host: new URL(siteUrl).host,
   phone: "+250785325360",
   phoneDisplay: "+250 785 325 360",
   whatsapp: "250785325360",
