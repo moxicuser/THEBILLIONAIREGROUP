@@ -188,7 +188,7 @@ export async function placeManualOrder(input: CheckoutInput): Promise<CheckoutRe
     amount_rwf: totalRwf,
     currency: "RWF",
     status: "pending",
-    method_detail: "Manual payment (bank transfer / pay on delivery) — confirm with staff",
+    method_detail: "MTN MoMo manual payment — send to 0791 126 670 (MTN), use order number as reference, confirm with staff",
   });
 
   if (paymentError) {

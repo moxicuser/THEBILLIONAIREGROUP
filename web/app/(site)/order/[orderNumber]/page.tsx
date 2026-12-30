@@ -20,7 +20,7 @@ export default async function OrderConfirmationPage({ params }: Props) {
   const decoded = decodeURIComponent(orderNumber);
 
   const message = encodeURIComponent(
-    `Hello The Billionaire Group, I placed order ${decoded} on your website. Please confirm availability and payment instructions.`,
+    `Hello The Billionaire Group, I placed order ${decoded} on your website. I will pay / have paid by MTN MoMo to 0791126670. Please confirm availability and receipt.`,
   );
 
   return (
@@ -34,8 +34,9 @@ export default async function OrderConfirmationPage({ params }: Props) {
             Thank you. We’ve got your order.
           </h1>
           <p className="lede mt-4" data-reveal style={{ maxWidth: "38rem" }}>
-            Your order number is <strong className="order-number">{decoded}</strong>. We’ll
-            confirm availability and share payment instructions by WhatsApp or phone.
+            Your order number is <strong className="order-number">{decoded}</strong>. Pay by
+            MTN MoMo to <strong>0791 126 670</strong> (MTN) and use your order number as the
+            reference.
           </p>
         </div>
       </section>
@@ -56,8 +57,12 @@ export default async function OrderConfirmationPage({ params }: Props) {
                 <li>
                   <span className="order-step-num">02</span>
                   <div>
-                    <strong>We share payment instructions.</strong>
-                    <p>Bank transfer or pay on delivery/pickup — confirmed by our team.</p>
+                    <strong>Pay by MTN MoMo.</strong>
+                    <p>
+                      Send the total to <strong>0791 126 670</strong> (MTN). Use{" "}
+                      <strong>{decoded}</strong> as your payment reference. Bank options will be
+                      added later.
+                    </p>
                   </div>
                 </li>
                 <li>

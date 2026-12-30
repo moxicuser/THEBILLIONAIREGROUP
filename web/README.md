@@ -148,7 +148,7 @@ M1 ported the approved marketing design, product detail route and three WhatsApp
 handoff forms (quote, contact, product inquiry).
 
 M2 added the cart, delivery zones, server-computed totals and checkout with the
-`manual` payment method.
+`manual` payment method (MTN MoMo to `0791 126 670` for now; banks later).
 
 M3 added the full admin console: overview, orders, inquiries, transport, products,
 gallery, settings, audit viewer and security/TOTP. Public data layers read from
@@ -158,6 +158,8 @@ when it is configured while still preparing the WhatsApp message.
 Payment providers come last, behind `lib/payments/adapter.ts` (only `manual` is
 enabled; eKash, MTN MoMo, Airtel Money, Visa/Mastercard, PayPal and Google Pay are
 registered as disabled until merchant accounts and webhook verification exist).
+Current manual instruction: pay by MTN MoMo to `0791 126 670` and use the order
+number as reference (banks to be added later).
 
 ## Rendering notes
 

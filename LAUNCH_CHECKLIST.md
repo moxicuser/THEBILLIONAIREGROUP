@@ -31,8 +31,9 @@ Admin login: https://thebillionairegroup.vercel.app/admin/login
    - Have them reviewed for Rwandan data-protection and consumer-law compliance before advertising the site.
    - They currently display the live host automatically from `NEXT_PUBLIC_SITE_URL`; update if you move to a custom domain (and update that env var + Supabase Auth redirects).
 
-4. **Payments (later)**
-   - Only `manual` (bank transfer / pay on delivery) is enabled.
+4. **Payments (manual MTN MoMo for now)**
+   - Only `manual` is enabled. Customers pay directly by MTN MoMo to `0791 126 670` (MTN) and use their order number as reference.
+   - Banks will be added after this manual/dev flow is confirmed.
    - When merchant accounts are ready, implement providers behind `web/lib/payments/adapter.ts` with signed webhooks in `web/app/api/webhooks/[provider]/route.ts`.
 
 ## Deferred by agreement

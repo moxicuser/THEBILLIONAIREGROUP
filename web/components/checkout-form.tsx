@@ -201,11 +201,17 @@ export function CheckoutForm({ zones }: Props) {
 
         <div className="checkout-block">
           <p className="eyebrow">Payment</p>
-          <h2 className="h3 mt-2">Manual payment</h2>
+          <h2 className="h3 mt-2">Pay by MTN MoMo</h2>
           <p className="form-note mt-3">
-            Online payment providers (MoMo, card, PayPal) are coming soon. For now, place your
-            order and we’ll confirm availability and share payment instructions (bank transfer
-            or pay on delivery/pickup) by WhatsApp or phone.
+            For now, pay the order total directly by MTN MoMo to:
+          </p>
+          <p className="mt-3" style={{ fontSize: "1.1rem", fontWeight: 600, letterSpacing: "0.02em" }}>
+            0791 126 670 <span style={{ fontWeight: 400 }}>(MTN)</span>
+          </p>
+          <p className="form-note mt-3">
+            Place your order first, then send the payment using your order number as the
+            reference. We’ll confirm receipt by WhatsApp or phone before delivery/pickup.
+            Bank options and automated payments will be added later.
           </p>
         </div>
 

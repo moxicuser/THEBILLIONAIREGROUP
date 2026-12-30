@@ -1,9 +1,10 @@
 /**
  * Payment provider adapter boundary.
  *
- * Only `manual` (bank transfer / pay on delivery) is active today. Every other
- * method the business plans to offer is registered as disabled until merchant
- * accounts, server-only credentials and webhook verification are in place.
+ * Only `manual` is active today. Manual payments are directed to MTN MoMo
+ * number 0791126670 (dev/current), with bank options to be added later. Every
+ * other method the business plans to offer is registered as disabled until
+ * merchant accounts, server-only credentials and webhook verification are in place.
  *
  * Rules for future adapters:
  * - Secrets stay server-side (env vars), never in client components.
@@ -93,13 +94,13 @@ function planned(
 
 const manual: PaymentProviderAdapter = {
   id: "manual",
-  label: "Manual payment (bank transfer / pay on delivery)",
+  label: "MTN MoMo (manual confirmation)",
   enabled: true,
   async initiate() {
     return {
       status: "pending",
       instructions:
-        "Our team will confirm the total and share payment or pay-on-delivery details before fulfilment.",
+        "Pay the total by MTN MoMo to 0791 126 670 (MTN). Use your order number as the reference, then share your payment confirmation with us on WhatsApp. Our team will confirm receipt before fulfilment. Bank options will be added later.",
     };
   },
   async handleWebhook() {

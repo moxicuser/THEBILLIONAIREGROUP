@@ -34,8 +34,8 @@ export default async function CheckoutPage() {
               </h1>
             </div>
             <p className="lede" data-reveal>
-              Manual payment for now. We confirm availability, then share payment
-              instructions by WhatsApp or phone.
+              Pay by MTN MoMo for now. We confirm availability and receipt before
+              delivery or pickup.
             </p>
           </div>
         </div>
